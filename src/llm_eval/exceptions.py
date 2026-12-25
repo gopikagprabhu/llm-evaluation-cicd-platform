@@ -1,3 +1,4 @@
+
 """Project-specific exceptions.
 
 A shared base class lets callers catch every expected platform error at once,
@@ -11,3 +12,11 @@ class LLMEvalError(Exception):
 
 class ConfigurationError(LLMEvalError):
     """Raised when settings are missing or invalid."""
+
+
+class ProviderError(LLMEvalError):
+    """Raised when a language model provider cannot return an answer."""
+
+
+class DatasetError(LLMEvalError):
+    """Raised when a dataset cannot be loaded or validated."""

@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import ValidationError, field_validator
+from pydantic import Field, SecretStr, ValidationError, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from llm_eval.exceptions import ConfigurationError
@@ -29,6 +29,17 @@ class Settings(BaseSettings):
     log_level: LogLevel = "INFO"
     log_to_file: bool = True
     log_dir: Path = Path("logs")
+
+    provider: Literal["ollama", "openai"] = "ollama"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str = "llama3.2"
+    openai_base_url: str = "https://api.openai.com/v1"
+    openai_model: str = ""
+    openai_api_key: SecretStr | None = None
+    request_timeout: float = Field(default=120.0, gt=0)
+    temperature: float = Field(default=0.0, ge=0, le=2)
+    seed: int = 42
+    max_tokens: int = Field(default=512, gt=0)
 
     @field_validator("log_level", mode="before")
     @classmethod

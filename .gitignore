@@ -1,0 +1,22 @@
+# Virtual environment
+.venv/
+
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Secrets and local settings (.env.example IS committed)
+.env
+.env.*
+!.env.example
+
+# Runtime output
+logs/
+
+# Editor and OS files
+.vscode/
+Thumbs.db

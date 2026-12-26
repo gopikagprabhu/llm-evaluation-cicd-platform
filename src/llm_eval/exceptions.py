@@ -1,4 +1,3 @@
-
 """Project-specific exceptions.
 
 A shared base class lets callers catch every expected platform error at once,
@@ -20,3 +19,7 @@ class ProviderError(LLMEvalError):
 
 class DatasetError(LLMEvalError):
     """Raised when a dataset cannot be loaded or validated."""
+
+
+class ResultStorageError(LLMEvalError):
+    """Raised when evaluation results cannot be saved."""
